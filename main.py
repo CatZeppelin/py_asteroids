@@ -1,5 +1,6 @@
-from logger import log_state
+from logger import log_state, log_event
 import pygame
+import sys
 from constants import *
 from player import *
 from asteroidfield import *
@@ -34,9 +35,16 @@ def main():
                 if ctrl_held and event.key == pygame.K_q:
                     pygame.event.post(pygame.event.Event(pygame.QUIT))
 
-        screen.fill("black")
+        #Updating
         updatable.update(dt)
-                
+        for body in asteroids:
+            if body.collides_with(player):
+                log_event("player_hit")
+                print("Game over!")
+                sys.exit()
+
+        #Rendering
+        screen.fill("black") 
         for sprite in drawable:
             sprite.draw(screen)
             
